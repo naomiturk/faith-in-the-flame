@@ -1,0 +1,416 @@
+<title>Faith in the Flame</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Long-form scholarly website on whether Burning Man works as a secular religion, read through Émile Durkheim. Includes flip cards for the Ten Principles, Black Rock City Census stat tiles with a graph slideshow, and sections on ritual, sacred and profane, and transformation. Also called a sociology of religion essay or Burning Man explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: night-playa long read. Full-bleed ember hero, sticky section nav, narrow reading column that widens for cards, stats and graph slots. */
+:root {
+  --bg: #F2F0EE; --surface: #E8E5E2; --surface-2: #DDD9D5; --fg: #17161F; --muted: #5A5862;
+  --line: #C9C5C1; --ember: #C93F0B; --ember-fg: #FFFFFF; --glow: #FF7A33; --hero-top: #F7D9C4;
+  --display-lg: "Ringold Slab", "ringold-slab", "Ringold", "Roboto Slab", Rockwell, Georgia, serif;
+  --display-sm: "Ringold Soft", "ringold-soft", "Ringold", "Roboto Slab", Rockwell, Georgia, serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D0E18; --surface: #161828; --surface-2: #1F2236; --fg: #ECE8E2; --muted: #A4A2B2;
+  --line: #2C2F47; --ember: #FF6A2B; --ember-fg: #0D0E18; --glow: #FF6A2B; --hero-top: #2A1420; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0D0E18; --surface: #161828; --surface-2: #1F2236; --fg: #ECE8E2; --muted: #A4A2B2;
+  --line: #2C2F47; --ember: #FF6A2B; --ember-fg: #0D0E18; --glow: #FF6A2B; --hero-top: #2A1420; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1.1875rem; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1120px; margin-inline: auto; }
+.col { max-width: 68ch; }
+a { color: var(--ember); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--display-sm); text-wrap: balance; margin: 0; line-height: 1.05; }
+
+/* hero */
+.hero-bleed { position: relative; touch-action: pan-y; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  background: radial-gradient(120% 90% at 78% 100%, var(--hero-top) 0%, var(--bg) 62%);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 0; overflow: hidden; }
+.hero { max-width: 1120px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 2rem; align-items: end; }
+.hero h1 { font-family: var(--display-lg); font-weight: 800; font-size: clamp(2.9rem, 8.6vw, 6.6rem); letter-spacing: 0.03em; text-transform: uppercase; padding-bottom: 3rem; }
+.hero h1 .sub { display: block; margin-top: 1.25rem; font-size: clamp(1.05rem, 2.4vw, 1.6rem); letter-spacing: 0.02em; color: var(--ember); font-weight: 500; }
+.hero svg { overflow: visible; width: 100%; height: auto; display: block; max-height: 460px; }
+.glow { animation: flick 3.4s ease-in-out infinite; transform: translate(var(--gx, 0px), var(--gy, 0px)) scale(var(--gs, 1)); transform-origin: 110px 120px; transition: transform .25s ease-out; }
+#embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+@keyframes flick { 0%,100% { opacity: .85 } 40% { opacity: 1 } 70% { opacity: .7 } }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.nav ul { list-style: none; margin: 0 auto; max-width: 1120px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+.nav a { display: block; padding: .9rem 0; font: 500 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--fg); }
+.nav a.on { color: var(--fg); border-bottom-color: var(--ember); }
+
+/* sections */
+section { padding-block: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 3rem; }
+.sec-head { display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.sec-head h2 { font-family: var(--display-lg); font-weight: 800; font-size: clamp(1.9rem, 4.6vw, 3.1rem); letter-spacing: 0.03em; }
+h3 { font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 1.6rem); letter-spacing: -0.01em; margin: 3rem 0 1.1rem; }
+h3.lead { font-weight: 500; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.35; letter-spacing: 0; margin-top: 1rem; }
+p { margin: 0 0 1.15rem; }
+.col p, .col blockquote { max-width: 68ch; }
+blockquote, .quote { margin: 1.6rem 0; padding: 1.1rem 0 .4rem; border-top: 1px solid var(--line); font-size: 1.1rem; color: var(--fg); }
+blockquote p, .quote p { margin-bottom: .8rem; }
+.div-after { border-bottom: 1px solid var(--line); padding-bottom: 1.2rem; margin-bottom: 1.8rem; }
+.cite { font: 400 .8rem/1.5 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.bridge { letter-spacing: 0.02em; margin-top: 3.5rem; padding: 1.6rem 0 0; border-top: 2px solid var(--ember); font-family: var(--display-lg); font-weight: 500; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.3; max-width: 38ch; text-wrap: balance; }
+.statement { font-family: var(--display-sm); font-weight: 500; font-size: clamp(1.2rem, 2.3vw, 1.5rem); line-height: 1.35; max-width: 44ch; margin: 0 0 1.6rem; color: var(--ember); }
+mark.hl { background: #FF6A2B; color: #0D0E18; padding: .04em .3em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.back mark.hl { background: #0D0E18; color: #FF6A2B; }
+mark.q { letter-spacing: 0.03em; background: none; color: inherit; padding: 0; font-family: var(--display-lg); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.45; display: block; margin: 1.5rem 0; max-width: 30ch; text-wrap: balance; }
+
+/* principles */
+.via { font: 400 .8rem var(--mono); color: var(--muted); margin: 0 0 1.5rem; }
+.pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 14px; perspective: 1200px; }
+.pcard { all: unset; box-sizing: border-box; display: grid; width: 100%; height: 100%; cursor: pointer; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1); border-radius: 6px; }
+.pcard:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.pgrid li { display: grid; min-width: 0; }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; padding: 1.1rem 1rem 1.2rem; border-radius: 6px; min-height: 220px; min-width: 0; overflow: hidden; }
+.front { text-align: center; align-items: center; background: var(--surface); border: 1px solid var(--line); justify-content: space-between; }
+.back { background: var(--ember); color: var(--ember-fg); transform: rotateY(180deg); gap: .7rem; font-size: .98rem; line-height: 1.5; }
+.pnum { font: 500 .8rem var(--mono); color: var(--ember); letter-spacing: .1em; }
+.pname { font-family: var(--display-sm); font-weight: 800; font-size: 1.12rem; line-height: 1.08; letter-spacing: -0.025em; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.pname-sm { text-align: center;  font: 500 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.hint { font: 400 .68rem var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.pcard.flipped { transform: rotateY(180deg); }
+@media (hover: hover) { .pcard:hover { transform: rotateY(180deg); } .hint { visibility: hidden; } }
+@media (hover: hover) { .pcard:hover .hint { visibility: hidden; } }
+
+/* stats + slideshow */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.2rem 0 2.5rem; }
+.stat { background: var(--bg); padding: 1.1rem 1.2rem 1.3rem; margin: 0; }
+.stat dt { font: 500 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .55rem; }
+.stat dd { margin: 0; font-family: var(--display-sm); font-weight: 800; font-size: 1.55rem; line-height: 1.12; letter-spacing: -0.015em; }
+.census-title { font: 500 .85rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ember); margin: 2.5rem 0 0; }
+.show { position: relative; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; margin: 0; }
+.slot { aspect-ratio: 16 / 9; max-width: 100%; border: 1.5px dashed var(--line); border-radius: 6px; background: var(--surface); display: grid; place-items: center; }
+.slot span { font: 400 .75rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.slide img { display: block; margin-inline: auto; max-width: 100%; height: auto; max-height: min(70vh, 640px); width: auto; border-radius: 6px; background: #fff; }
+.slide figcaption { text-align: center; line-height: 1.5; font: 400 .85rem var(--mono); color: var(--muted); padding-top: .7rem; }
+.slide figcaption b { color: var(--fg); font-weight: 500; }
+.ctrl { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; }
+.ctrl button { font: 500 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); background: var(--surface); border: 1px solid var(--line); padding: .6rem 1rem; border-radius: 4px; cursor: pointer; }
+.ctrl button:hover { border-color: var(--ember); color: var(--ember); }
+.count { margin-left: auto; font: 400 .8rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pair .slide figcaption { text-align: left; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 2.2rem 0; }
+
+/* traditions & levels */
+.trads, .levels { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.5rem 0 2.5rem; }
+.trads { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.levels { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.trad, .level { background: var(--bg); padding: 1.4rem 1.4rem 1rem; min-width: 0; }
+.trad h4, .level h4 { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em; color: var(--ember); margin-bottom: .8rem; }
+.trad p, .level p { font-size: 1.02rem; line-height: 1.6; }
+.lnum { display: block; font: 500 .75rem var(--mono); letter-spacing: .12em; color: var(--muted); margin-bottom: .6rem; }
+.big-label { font-family: var(--display-sm); font-weight: 800; color: var(--ember); }
+.first { font-weight: 500; }
+.pull { background: var(--surface); padding: 1.6rem 1.6rem .6rem; margin: 2.5rem 0; border-radius: 6px; max-width: 76ch; }
+.mla { list-style: none; margin: 0; padding: 0; max-width: 76ch; font-size: 1.05rem; line-height: 1.6; }
+.mla li { padding-left: 2.5rem; text-indent: -2.5rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+footer { line-height: 2; margin-top: 6rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font: 500 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .hero svg { max-width: 280px; margin-inline: auto; max-height: 300px; }
+  .hero h1 { padding-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; } .glow { animation: none; }
+  .pcard { transition: none; }
+  .pcard .front { transition: none; }
+}
+</style>
+
+<div class="hero-bleed" id="heroBleed">
+ <canvas id="embers" aria-hidden="true"></canvas>
+ <header class="hero">
+  <h1>Faith in the Flame<span class="sub">The Church of Burning Man</span></h1>
+  <svg viewBox="0 0 220 340" role="img" aria-label="A lit wooden figure with raised arms standing on a tall lattice tower in the desert" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <radialGradient id="g" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#FF7A33" stop-opacity=".75"/><stop offset="1" stop-color="#FF7A33" stop-opacity="0"/></radialGradient>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+   </defs>
+   <ellipse class="glow" cx="110" cy="120" rx="108" ry="120" fill="url(#g)"/>
+   <g stroke="#FF6A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#b)" opacity=".9">
+    <path d="M110 86 V150 M110 104 L78 70 M110 104 L142 70 M110 150 L90 186 M110 150 L130 186"/><circle cx="110" cy="72" r="11"/>
+   </g>
+   <g stroke="var(--fg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M110 86 V150 M110 104 L78 70 M110 104 L142 70 M110 150 L90 186 M110 150 L130 186"/><circle cx="110" cy="72" r="11"/>
+    <path d="M90 186 L74 316 M130 186 L146 316 M90 186 H130 M85.6 220 H134.4 M81 255 H139 M77.5 288 H142.5 M90 186 L139 255 M130 186 L81 255 M85.6 220 L142.5 288 M134.4 220 L77.5 288"/>
+   </g>
+   <path d="M0 322 H220" stroke="var(--ember)" stroke-width="2"/>
+   <path d="M0 334 H220" stroke="var(--line)" stroke-width="1.5"/>
+  </svg>
+ </header>
+</div>
+
+<nav class="nav" aria-label="Sections"><ul>
+ <li><a href="#introduction">Introduction</a></li>
+ <li><a href="#demographics">Demographics</a></li>
+ <li><a href="#ritual">Ritual</a></li>
+ <li><a href="#sacred">Sacred and Profane</a></li>
+ <li><a href="#transformation">Transformation</a></li>
+ <li><a href="#conclusion">Conclusion</a></li>
+ <li><a href="#sources">Works Cited</a></li>
+</ul></nav>
+
+<main class="wrap">
+
+<section id="introduction" data-nav>
+ <div class="sec-head"><h2>1. INTRODUCTION</h2></div>
+ <h3 style="margin-top:0">A. What is Burning Man?</h3>
+ <div class="col">
+  <p>Burning Man is a week-long counterculture community gathering annually in the Black Rock Desert, Nevada. It is typically held the week leading up to Labor Day. The event’s name derives from its most famous tradition: on the second to last day of the festival, a large wooden effigy, known as the Man, is lit on fire. On the last night, the Temple, a non-denominational space built each year for reflection and grief, is burned.</p><p>Participants, called “Burners,” create all activities and installations. Art created for Burning Man includes avant-garde, experimental sculptures, buildings, and performances. Aside from travel and ticket cost, Burning Man is a moneyless society and instead operates on gift-giving.</p><p>In 1986, Burning Man was first practiced on Baker Beach in San Francisco. Since 1990, it has been held at the ephemeral Black Rock City in northwestern Nevada roughly three hours away from Reno and seven from Las Vegas. The site of Black Rock City is known as “the Playa.”</p><p class="first"><mark class="hl">Burning Man does not have an explicit religious affiliation.</mark></p>
+  <p>Retracted Burning Man Mission statement, accessed via Lee Gilmore’s <em>Theater in a Crowded Fire</em> (2010):</p>
+  <blockquote class="div-after"><p>“We have never attached any kind of supernatural dogma to [Burning Man's] practices. Undoubtedly, the act of pilgrimage to a remote location and the ritual sacrifice of a ceremonial figure has real religious resonance for many people, and any spiritual faith, however arrived at, is certainly worthy of respect. Valid comparisons have also been drawn between events at Burning Man and religious ceremonies in the ancient world—in particular, the observances of the Mystery Religions of the Hellenic and Roman eras. [See DVD, chap. 3.] The ritual aspects of Burning Man, how-ever, have wholly evolved in the context of artistic endeavor, and their significance, as with any work of art, is explicitly left open to interpretation.”</p></blockquote>
+  <p>The majority of the participants do not consider themselves as religious. However, in the train of Émile Durkheim, Burning Man itself is a form of secular religion.</p>
+ </div>
+
+ <h3>B. The Ten Principles</h3>
+ <p class="via">Via <a href="https://burningman.org/about-us/10-principles/" target="_blank" rel="noopener">https://burningman.org/about-us/10-principles/</a></p>
+ <ul class="pgrid" lang="en">
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">01</span><span class="pname">Radical Inclusion</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Radical Inclusion</span><span class="ptext">Anyone may be a part of Burning Man. We welcome and respect the stranger. No prerequisites exist for participation in our community.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">02</span><span class="pname">Decommodification</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Decommodification</span><span class="ptext">In order to preserve the spirit of gifting, our community seeks to create social environments that are unmediated by commercial sponsorships, transactions, or advertising. We stand ready to protect our culture from such exploitation. We resist the substitution of consumption for participatory experience.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">03</span><span class="pname">Gifting</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Gifting</span><span class="ptext">Burning Man is devoted to acts of gift giving. The value of a gift is unconditional. Gifting does not contemplate a return or an exchange for something of equal value.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">04</span><span class="pname">Radical Self-reliance</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Radical Self-reliance</span><span class="ptext">Burning Man encourages the individual to discover, exercise and rely on their inner resources.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">05</span><span class="pname">Communal Effort</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Communal Effort</span><span class="ptext">Our community values creative cooperation and collaboration. We strive to produce, promote and protect social networks, public spaces, works of art, and methods of communication that support such interaction.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">06</span><span class="pname">Radical Self-expression</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Radical Self-expression</span><span class="ptext">Radical self-expression arises from the unique gifts of the individual. No one other than the individual or a collaborating group can determine its content. It is offered as a gift to others. In this spirit, the giver should respect the rights and liberties of the recipient.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">07</span><span class="pname">Civic Responsibility</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Civic Responsibility</span><span class="ptext">We value civil society. Community members who organize events should assume responsibility for public welfare and endeavor to communicate civic responsibilities to participants. They must also assume responsibility for conducting events in accordance with local, state and federal laws.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">08</span><span class="pname">Leaving No Trace</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Leaving No Trace</span><span class="ptext">Our community respects the environment. We are committed to leaving no physical trace of our activities wherever we gather. We clean up after ourselves and endeavor, whenever possible, to leave such places in a better state than when we found them.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">09</span><span class="pname">Participation</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Participation</span><span class="ptext">Our community is committed to a radically participatory ethic. We believe that transformative change, whether in the individual or in society, can occur only through the medium of deeply personal participation. We achieve being through doing. Everyone is invited to work. Everyone is invited to play. We make the world real through actions that open the heart.</span></span>
+</button></li>
+<li><button class="pcard" type="button" aria-pressed="false">
+<span class="face front"><span class="pnum">10</span><span class="pname">Immediacy</span><span class="hint" aria-hidden="true">Tap to read</span></span>
+<span class="face back"><span class="pname-sm">Immediacy</span><span class="ptext">Immediate experience is, in many ways, the most important touchstone of value in our culture. We seek to overcome barriers that stand between us and a recognition of our inner selves, the reality of those around us, participation in society, and contact with a natural world exceeding human powers. <mark class="hl">No idea can substitute for this experience.</mark></span></span>
+</button></li>
+</ul>
+
+ <h3>C. The central question: Can Burning Man be a religion? (Yes)</h3>
+ <div class="col">
+  <p>Émile Durkheim’s definition of religion offers a useful framework for examining Burning Man as a form of secular religion. Rather than defining religion solely through belief in a supernatural deity, Durkheim emphasizes the importance of collective practices, shared beliefs, and distinctions between the sacred and profane. In <em>The Elementary Forms of Religious Life</em>, he argues that religion is a system of beliefs and practices that emphasize sacred things which unite people into a moral community, or Church.</p>
+  <blockquote class="div-after"><p>He states, “A religion is a unified system of beliefs and practices relative to sacred things, that is to say, things set apart and forbidden beliefs and practices which unite into one single moral community called a Church, all those who adhere to them. The second element thus holds a place in my definition that is no less essential than the first: In showing that the idea of religion is inseparable from the idea of a Church, it conveys the notion that religion must be an eminently collective thing” (pg. 44).</p></blockquote>
+  <p>From this perspective, religious experience does not necessarily depend on belief in God or adherence to an established doctrine. Instead, it can emerge through collective rituals and shared experiences that create a sense of belonging and connection to something larger than oneself. Burning Man reflects this possibility through its communal traditions, ten guiding principles, and collective ceremonies, notably the burning of the Man and Temple.</p><p>Even though Durkheim doesn’t define religion as reliant on supernatural beliefs, the idea of Burning Man emphasizing the supernatural is interesting because the world’s major religions emphasize the idea of the supernatural. For example, there is Christianity and Judaism’s God, Islam’s Allah, Hinduism’s deities, and Buddhism's rebirth, or saṃsāra. Burning Man may not have an official religious affiliation, but it posits itself within the realm of other major world religions.</p>
+  <blockquote class="div-after"><p>Principle 10, Immediacy: “We seek to overcome barriers that stand between us and a recognition of our inner selves, the reality of those around us, participation in society, and contact with a natural world exceeding human powers. No idea can substitute for this experience.”</p></blockquote>
+  <p>The principle of Immediacy is particularly significant because it emphasizes direct experience as a source of meaning. Burning Man describes immediacy as a way of overcoming barriers between individuals, their inner selves, other people, and the natural world. Its assertion that “No idea can substitute for this experience” suggests that meaning is discovered through participation rather than through abstract beliefs or established religious teachings.</p><p>This statement is particularly interesting: what does it mean to contact a natural world exceeding human powers? In this sense, Burning Man’s emphasis on immediacy challenges the assumption that spiritual experiences require traditional religious beliefs.</p>
+  <p><mark class="hl">Burning Man functions as a form of secular religion because it creates collective rituals, sacred spaces, shared moral commitments, and experiences of personal transformation without requiring formal religious membership.</mark> Through traditions such as the burning of the Man and the Temple, participants engage in communal practices that can generate collective effervescence, reinforce shared values, and establish a sense of belonging. The festival’s 10 principles also provide a moral framework that shapes participants’ interactions and responsibilities toward others. Burning Man does not claim to be a religion, however, in line with Durkheim’s thought, Burning Man itself takes on the form of a religion. It provides a Church, and thus religion. Durkheim states, “Religion is inseparable from the idea of a Church” (<em>Elementary Forms, </em>pg. 42). Durkheim’s framework suggests that Burning Man fulfills certain social and spiritual functions traditionally associated with religious communities.</p>
+ </div>
+</section>
+
+<section id="demographics" data-nav>
+ <div class="sec-head"><h2>2. DEMOGRAPHICS — Who Attends Burning Man?</h2></div>
+ <h3 style="margin-top:0">A. PARTICIPANT STATISTICS</h3>
+ <p class="census-title">2025 Black Rock City Census Report:</p>
+ <dl class="stats"><div class="stat"><dt>Age</dt><dd>30–39</dd></div><div class="stat"><dt>Gender</dt><dd>man</dd></div><div class="stat"><dt>Race</dt><dd>White, non-Hispanic</dd></div><div class="stat"><dt>Education</dt><dd>bachelor's degree</dd></div><div class="stat"><dt>Personal income</dt><dd>$150,000 to 299,000 annually</dd></div><div class="stat"><dt>Politics</dt><dd>Democrat/liberal</dd></div><div class="stat"><dt>Spirituality</dt><dd>spiritual but not religious</dd></div><div class="stat"><dt>Residence</dt><dd>United States, particularly California</dd></div></dl>
+ <div class="show" id="show" aria-roledescription="carousel" aria-label="Census graphs">
+  <div class="track" id="track" tabindex="0"><figure class="slide"><img src="graphs/age.webp" alt="Histogram of participant age at arrival on the playa in 2025, peaking in the mid-thirties" width="1344" height="960"><figcaption><b>Age:</b> 30–39</figcaption></figure><figure class="slide"><img src="graphs/gender.webp" alt="Line chart of participant gender from 2013 to 2025, with men a little over half and women about 40 to 43 percent" width="1344" height="960"><figcaption><b>Gender:</b> man</figcaption></figure><figure class="slide"><img src="graphs/race.webp" alt="Bar chart of participant race in 2025, with White (non-Hispanic) the largest group by far" width="1344" height="960"><figcaption><b>Race:</b> White, non-Hispanic</figcaption></figure><figure class="slide"><img src="graphs/education.webp" alt="Bar chart of completed education level in 2025, with bachelor's degrees the most common" width="1344" height="960"><figcaption><b>Education:</b> bachelor's degree</figcaption></figure><figure class="slide"><img src="graphs/income.webp" alt="Line chart of personal income of participants from 2015 to 2025" width="1344" height="960"><figcaption><b>Personal income:</b> $150,000 to 299,000 annually</figcaption></figure><figure class="slide"><img src="graphs/politics.webp" alt="Line chart of political party affiliation among participants eligible to vote from 2013 to 2025, with the Democratic Party the largest and none or unaffiliated second" width="1344" height="960"><figcaption><b>Politics:</b> Democrat/liberal</figcaption></figure><figure class="slide"><img src="graphs/spirituality.webp" alt="Line chart of how participants describe their spirituality from 2013 to 2025, with spiritual but not religious the largest group" width="1344" height="960"><figcaption><b>Spirituality:</b> spiritual but not religious</figcaption></figure><figure class="slide"><img src="graphs/residence-continent.webp" alt="Cartogram of participant residence by continent, with North America the largest" width="1344" height="960"><figcaption><b>Residence:</b> United States, particularly California</figcaption></figure><figure class="slide"><img src="graphs/residence-state.webp" alt="Cartogram of participant residence by US state, with California the largest" width="1344" height="960"><figcaption><b>Residence:</b> United States, particularly California</figcaption></figure></div>
+  <div class="ctrl"><button type="button" id="prev" aria-label="Previous graph">Prev</button><button type="button" id="next" aria-label="Next graph">Next</button><span class="count" id="count" aria-live="polite">1 / 9</span></div>
+ </div>
+
+ <h3>B. COMPLEX RELIGION</h3>
+ <div class="col">
+  <p>In “Complex Religion: Interrogating Assumptions of Independence in the Study of Religion” (2018), sociologist Melissa J. Wilde argues that religion cannot be fully understood in isolation from other social structures, particularly race, ethnicity, and class.</p><p>Religion is typically conceptualized in isolation from other aspects of social life, similar to Max Weber’s idea of Spheres of Value. In <em>Religious Rejections of the World and their Directions</em> (1946), Weber defines distinct facets of social life as spheres; each sphere has their own “internal and lawful autonomy,” or independent operation (pg. 328). The primary spheres are as follows: Economic, Political, <mark class="hl">Religious</mark>, Intellectual, Aesthetic, and Erotic.</p><p>However, unlike Weber’s Spheres, Wilde posits that religious identity intersects (à la Kimberlé Crenshaw’s 1989 concept of intersectionality) with other dimensions of identity and social position. This includes, but is not limited to: age, religion, gender, sexual orientation, socioeconomic status, and location. Race, socioeconomic status, and broader cultural background shape how individuals, in this case, Burners, experience Burning Man.</p><p>This perspective is particularly relevant to Burning Man’s participants who identify as “spiritual but not religious.” According to the Black Rock City Census, roughly half of participants identify as “spiritual but not religious” (48.1%), while 93% of participants identified as a label other than religious. Although the festival promotes radical inclusion and rejects many conventional forms of commercial exchange, such as money, its participants do not experience the gathering under identical social conditions. The demographic profile presented by the Black Rock City Census states that most participants are drawn from relatively affluent and highly educated backgrounds. This raises questions about the relationship between economic privilege, access to alternative spiritual communities, and the ability to participate in experiences that are often described as transformative. <mark class="hl">Can Burning Man offer an inclusive spiritual community if access to that community is shaped by class and socioeconomic inequality?</mark> Wilde’s framework suggests that these structural factors must be considered alongside participants’ personal beliefs and experiences.</p><p>Lee Gilmore’s <em>Theater in a Crowded Fire: Ritual and Spirituality at Burning Man</em> (2010) strengthens Wilde’s argument that religion cannot be understood independently of broader social structures and identities. When participants were asked, “Do you think Burning Man is a spiritual event? Why or why not?,” the most popular response, selected by 46% of respondents, was that Burning Man “contained a spiritual aspect” (p. 58). This finding illustrates how spirituality can exist outside formal religious institutions, with participants finding spiritual meaning through communal rituals, creative expression, and shared experiences rather than traditional religious doctrines. However, Wilde’s framework encourages us to look beyond participants’ personal understandings of spirituality and consider how their social identities and circumstances shape these experiences. For example, participants’ socioeconomic status may influence their ability to access Burning Man’s spiritual community, while their cultural backgrounds may shape how they interpret its rituals and traditions.</p><p>Therefore, understanding Burning Man as a form of secular religion requires examining not only how participants experience spirituality and belonging, but also how class, privilege, and social position influence who participates in these experiences and how they are understood. Burning Man challenges traditional boundaries between religious and secular life while simultaneously reflecting broader social discrepancies within American society.</p>
+ </div>
+
+ <h3>C. ATHEISTS AND OTHER CULTURAL OUTSIDERS</h3>
+ <p class="statement">Burning Man may attract people seeking forms of spirituality and belonging outside traditional institutions, but its inclusive ideals must be considered alongside its actual demographic and economic barriers.</p>
+ <div class="col"><p>In “Atheists and Other Cultural Outsiders: Moral Boundaries and the Non-Religious in the United States,” Penny Edgell and her coauthors examine how religion shapes social belonging and perception of one’s moral identity in American society. Their research reveals that atheists and other nonreligious individuals, which include “Spiritual but not Religious,” or SBNRs, are viewed as cultural outsiders; as religiosity is perceived to be “a constitutive moral grounding of citizenship and national identity” (pg. 607). As a result, nonreligious individuals face social alienation and may struggle to find a sense of community and belonging that is typically received when affiliated with a religious institution. Finding a Church that accepts them offers a workaround, allowing members to access the benefits of religious affiliation without practicing a conventional religion itself. Through shared rituals, moral principles, and collective experiences, participants may find belonging outside traditional religious institutions, in this case, the Church is Burning Man.</p></div>
+ <p class="bridge">Demographics can tell us who participates, but ritual helps explain how a temporary gathering can generate such a strong sense of community.</p>
+</section>
+
+<section id="ritual" data-nav>
+ <div class="sec-head"><h2>2. RITUAL</h2></div>
+ <div class="col"><p>Durkheim argues that collective rituals reinforce and reflect a group’s shared values and identity. In this case, the Church that is Burning Man is the group in question. Rituals create a sense of belonging that extends beyond individual experience and on a higher plane. Burning Man’s traditions illustrate how even a temporary community can develop religious-like functions without requiring conventional religious affiliation. Durkheim’s concept of collective effervescence (pg. 228) is described as the heightened emotional energy generated when people gather and participate in shared activities. Many of Burning Man’s traditions are large collective experiences, which have the power to make participants/Burners feel connected to something larger than themselves.</p></div>
+ <div class="trads"><article class="trad"><h4>The burning of the Man</h4><p>The event’s namesake and central ritual. Tens of thousands of Burners gather to witness the burning on the second to last night of the festival, and individual experiences turn into a collective event. Through collective effervescence, the burning of the Man strengthens Burners’ sense of connection to each other and to the festival's shared identity.</p></article></div>
+ <div class="col">
+  <p>In “Comedy of the Commons: Nomadic Spirituality and the Burning Man Festival” (2007),” consumer culture researchers John Sherry Jr. and Robert Kozinets note the atmosphere after the burning of the Man:</p>
+  <blockquote class="div-after"><p>“Backlit by the gibbous moon, the smoldering remains of the Man and his altar become the staging ground for ritual activity far into the morning hours. Some pilgrims, hands folded and heads bowed, perform a devotional walk around the perimeter of the area. Others walk barefoot across the glowing embers, some making slow repeated crossings. some dancing out quickly as the heat becomes unbearable and the pain too intense. A pilgrim may rub his face with the ashes of the Man, in ritual recognition of corporeal transience and acknowledgment of metaphysical transcendence. The Man is widely compared to "the phoenix," and some pilgrims are not content to wait an entire year for him to rise from his ashes.” (pg. 129)</p></blockquote>
+ </div>
+ <div class="trads"><article class="trad"><h4>The Temple</h4><p>The Temple provides a space for reflection, remembrance, grief, and general emotional expression. Burners often leave messages, memorials, or personal tributes to loved ones. The shared presence of Burners confronting loss transforms individual grief and emotion into a collective experience, reinforcing the solidarity of Burners through vulnerability. Similar to the burning of the Man, the burning of the Temple on the last night of the festival provides an experience for individuals to engage with collective effervescence.</p></article></div>
+ <h3 class="lead" style="margin-top:2.5rem">Other traditions include:</h3>
+ <div class="trads"><article class="trad"><h4>Gifting</h4><p>Burning Man’s gifting culture emphasizes giving without an equivalent exchange and bars the use of money. This practice challenges the conventional capitalist market by prioritizing mutual care and generosity. From a Durkheimian view, gifting reinforces a shared sense of moral values and furthers a Burner’s obligation to the community. Social bonds are strengthened through reciprocal dependence rather than monetary payment or exchange.</p></article><article class="trad"><h4>Communal art and participation</h4><p>Participants develop Burning Man’s social landscape by creating interactive experiences, such as installations, performances, and caps. The aspect of active participation gives Burners a role in influencing the shared culture. Like through gifting and burning structures, Burners develop a sense of belonging through contribution to something larger than themselves.</p></article><article class="trad"><h4>Temporary Community</h4><p>Building and maintaining Black Rock City requires Burners to cooperate and share resources from the get-go. The temporary city relies on collective labor to exist, making interdependence integral to start and maintain the festival. Furthermore, Principle 8, Leaving No Trace, requires Burners to maintain interdependence even as the festival is actively being cleaned up. These shared responsibilities reinforce Burning Man’s emphasis on collective identity and operations.</p></article></div>
+ <div class="col"><p>Sociologist Steven L. Carlton-Ford’s “Charisma, Ritual, Collective Effervescence, and Self-Esteem” enriches Durkheim’s analysis by examining how collective rituals and emotionally intense group experiences affect individuals’ psychological well-being. Of his quantitative study of 286 individuals belonging to 44 communal groups, he notes that participation in collective effervescence is positively associated with self-esteem. Applied to Burning Man, Carlton-Ford’s research suggests that the festival’s rituals provide more than just Burning Man’s sense of community; it also may influence how Burners, outside of Burning Man, understand themselves and their place within a community. The rituals of burning the Man and the Temple, for example, bring Burners together through intense shared emotional experiences (collective effervescence). Similarly, gifting, communal art, and physically building a temporary community all contribute to a Burner’s sense of belonging to something larger than themselves.</p></div>
+ <div class="col"><p>Read alongside Durkheim, Carlton-Ford’s work suggests that Burning Man’s religious-like functions emerge through both shared social traditions and subsequent psychological effects.</p><p>Through these perspectives, Burning Man’s significance lies especially through how its collective practices produce solidarity among Burners and reinforces a shared sense of identity and enhanced mood. Although Burning Man does not identify itself with any religion, its rituals demonstrate how communities, albeit temporary, can create sacredness outside conventional religious spaces.</p></div>
+</section>
+
+<section id="sacred" data-nav>
+ <div class="sec-head"><h2>3. SACRED AND PROFANE</h2></div>
+ <p class="statement">Durkheim’s distinction between the sacred and profane provides a framework for understanding how Burning Man transforms a barren environment, such as the Black Rock Desert, into a space of collective significance.</p>
+ <div class="col">
+  <blockquote><p>He notes, “All known religious beliefs display a common feature: They presuppose a classification of the real or ideal things that men conceive of into two classes—two opposite genera-that are widely designated by two distinct terms, which the words profane and sacred translate fairly well. The division of the world into two domains, one containing all that is sacred and the other all that is profane—such is the distinctive trait of religious thought” (<em>Elementary Forms</em>, pg. 34).</p></blockquote>
+  <p>The sacred consists of things set apart with special significance or venerated, while the profane refers to the ordinary activities and concerns of daily life. Sacredness does not derive from supernatural power; it is distinguished through societal beliefs and rituals.</p><p>At Burning Man, the Black Rock Desert becomes the Playa, a temporary environment influenced by communal principles, art, and collective participation. The burning of the Man and the Temple serve as central rituals that bring participants together through shared emotional intensity. These practices suggest that a place or event can acquire sacred meaning through communal participation, even without formal religious designation. In this sense, Burning Man illustrates Durkheim’s argument that sacredness is created and sustained through social life and construction.</p>
+  <p>Michael Taussig’s work on transgression, the violation of accepted social norms, adds another dimension to Durkheim’s understanding of the sacred and profane. Taussig argues, “It is in the charged space thus opened up by transgression that we en- counter empowering and sacred ritual caused by and causative of this ‘space’” (<em>Walter Benjamin’s Grave</em>, pg. 158).</p>
+  <p>This suggests that sacredness can emerge when people cross established boundaries, creating spaces where alternative forms of expression become possible. Burning Man illustrates this relationship by encouraging participants to challenge everyday expectations regarding consumerism and social behavior. Through communal rituals, Burners temporarily separate themselves from conventional social norms and participate in experiences that may feel extraordinary or transformative. From a Durkheimian lens, these experiences of Burning Man can become sacred when Burners collectively recognize them as meaningful and set them apart from ordinary life. Taussig’s framework implies that these sacred experiences may arise partly due to the freedom given by an institution to challenge conventional boundaries, while Durkheim explains how collective experience can define an event as socially significant. In tandem, Taussig and Durkheim suggest that Burning Man’s sacredness may emerge from collective practices and symbolic boundaries between sacred and profane, while its transgressive culture challenges such boundaries.</p>
+ </div>
+ <p class="bridge">Experiences of ritual, sacredness, and transgression may feel transformative, but do they actually change participants after they leave?</p>
+</section>
+
+<section id="transformation" data-nav>
+ <div class="sec-head"><h2>4. TRANSFORMATION</h2></div>
+ <div class="col">
+  <p>Ideas of ritual, sacredness, and collective effervescence help explain how Burning Man creates intense collaborative experiences, but they raise a more important question: do these experiences actually transform Burners beyond the one-week duration of the festival?</p><p>Research on alternative spirituality and secular mass gatherings offer a framework to investigate if Burning Man can catalyze personal growth, strengthen one’s social network, and increase moral concern without requiring conventional religious membership.</p><p>Consumer culture researchers John Sherry Jr. and Robert Kozinets explore how spirituality can develop outside brick-and-mortar religious institutions, while studies by social psychologist Daniel Yudkin et al. and psychologist Matthias Forstmann et al. examine the relationships between transformative experiences, social interconnectedness, and psychological well-being. Concurrently, these perspectives distinguish the immediate emotional intensity of a transformative event like Burning Man from its potentially lasting effects that participants report afterwards.</p><p>In “Comedy of the Commons: Nomadic Spirituality and the Burning Man Festival” (2007), Sherry Jr. and Kozinets describe nomadic spirituality as a type of spiritual exploration that is independent from membership to a religious institution. They state,</p>
+  <blockquote class="div-after"><p>“The emergence of nomadic spirituality among the citizens of Black Rock City, Nevada, may describe this emergence as a reaction to consumers increasing dissatisfaction both with conventional religious denominations and with consumption as an existential ground of meaning” (<em>Research in Consumer Behavior</em>, vol. 11, pg. 119).</p></blockquote>
+  <p>Burning Man emphasizes nomadic spirituality due to its status as a temporary community and encouragement in participation with collective rituals. Furthermore, Burners get to explore new ways of understanding themselves without committing to a permanent religious identity. Nomadic spirituality is exemplified through Burning Man’s 10 Principles, notably Radical Self-reliance, Communal Effort, Participation, and Gifting. The values encouraged by these principles also complicates Burning Man’s anti-consumerist ideals. Even though Burning Man is a moneyless society, attending often requires substantial financial resources and flexibility to take off work (see Demographics: Participant Statistics). Consequently, the freedom to pursue alternative spirituality hinges on economic privilege. Therefore, nomadic spirituality helps explain Burning Man’s appeal while challenging the accessibility of a transformative experience through financial feasibility.</p><p>Yudkin and his colleagues’ 2022 study, “Prosocial Correlates of Transformative Experiences at Secular Multi-Day Mass Gatherings,” provides empirical evidence that secular gatherings produce experiences associated with increases in social connection and moral concern. The researchers studied participants before, during, and after gatherings, including 2015’s Burning Man. They found that participants’ “circle[s] of moral regard expanded with every passing day onsite—an effect partially mediated by transformative experience and feelings of universal connectedness. Generosity was remarkably high across sites but did not change over time. Immediately and 6 months following event attendance, self-reported transformative experience persisted and predicted both generosity (directly) and moral expansion (indirectly)” (pg. 1).</p><p>These findings suggest that experiences at secular gatherings may be associated with lasting changes in how participants relate to others, even without a conventional religious affiliation. For Burning Man, this perspective offers a way to investigate whether collective rituals, traditions, and values extend participants’ sense of responsibility beyond the temporary community of the Playa. It is important to note that this study only establishes associations and not causation between secular gatherings and greater moral expansion.</p>
+ </div>
+ <div class="pair" aria-label="Census graphs">
+  <figure class="slide" style="margin:0"><img src="graphs/principles-importance.webp" alt="Stacked bar chart of how important participants say the 10 Principles are, 2015 to 2025, with very important and important making up most responses each year" width="1344" height="960"><figcaption><b>Figure 1.</b> How important are the 10 Principles to you? Source: 2025 Black Rock City Census, <a href="https://blackrockcitycensus.org/" target="_blank" rel="noopener">blackrockcitycensus.org</a>.</figcaption></figure>
+  <figure class="slide" style="margin:0"><img src="graphs/principles-incorporation.webp" alt="Bar chart of whether participants incorporate the 10 Principles in daily life in 2025, with about three quarters answering yes" width="1344" height="960"><figcaption><b>Figure 2.</b> Are you incorporating any of the 10 Principles in your daily life? Source: 2025 Black Rock City Census, <a href="https://blackrockcitycensus.org/" target="_blank" rel="noopener">blackrockcitycensus.org</a>.</figcaption></figure>
+ </div>
+ <div class="col">
+  <p>Forstmann and his colleagues’ study, “Transformative Experience and Social Connectedness Mediate the Mood-Enhancing Effects of Psychedelic Use in Naturalistic Settings” (2020), examines how altered states of consciousness and transformative experience relate to changes in mood. They found that “psychedelic substance use was significantly associated with positive mood—an effect sequentially mediated by self-reported transformative experience and increased social connectedness” (<em>Proceedings of the National Academy of Sciences </em>117, no. 5: pg. 2338). Although the study itself does not establish that Burning Man causes psychological transformation, it underscores another way that Burners may experience enhanced mood and social circles: through psychedelics.</p><p>Forstmann and colleagues’ research should not be applied to all Burners; however, Burning Man does have a reputation for heavy drug use. According to the Pershing County Sheriff's Office 2015 report, 19 Burners were arrested for trafficking of a controlled substance, while 6 burners were arrested for possession of a controlled substance for sales. In 2014, 205 citations were issued for the possession of a controlled substance. Burning Man combines intense sensory environments, artistic expression, collective rituals, and opportunities for social connection. These conditions, especially under an altered state of consciousness, may contribute to experiences that Burners interpret as transformative.</p>
+  <p class="cite">Source: <a href="https://www.rgj.com/story/life/arts/burning-man/2015/09/11/burning-man-arrests-increase-sixfold/72103862/" target="_blank" rel="noopener">https://www.rgj.com/story/life/arts/burning-man/2015/09/11/burning-man-arrests-increase-sixfold/72103862/</a></p>
+ </div>
+ <p class="statement" style="margin-top:3rem">In tandem, these studies suggest that transformation at Burning Man exists at three levels: personal, social, and moral.</p>
+ <div class="levels"><article class="level"><span class="lnum">1</span><h4>Personal transformation</h4><p>Participants may report a betterment of psychological well-being through an increase in self-esteem (Carlton-Ford).</p></article><article class="level"><span class="lnum">2</span><h4>Social transformation</h4><p>Shared rituals such as art, gifting, and erecting the Black Rock City can strengthen Burners’ feelings of belonging and connection. Yudkin et al. suggests that transformative experiences may be associated with a broader sense of connection to humanity, rather than only with fellow participants.</p></article><article class="level"><span class="lnum">3</span><h4>Moral transformation</h4><p>Participants may develop greater concern for people outside their immediate social circles. Yudkin et al. notes that experiences at secular gatherings, such as Burning Man, may be associated with lasting changes in moral orientation.</p></article></div>
+ <div class="col"><p>However, experiencing a temporary sense of unity is not necessarily the same as sustaining Burning Man’s principles off the Playa. Burning Man’s temporary community may create the conditions for this change, but the extent to which participants change is an individual experience.</p></div>
+ <p class="bridge">If Burning Man produces collective belonging and experiences associated with transformation, how closely does it resemble religion? Where does the comparison stop?</p>
+</section>
+
+<section id="conclusion" data-nav>
+ <div class="sec-head"><h2>5. CONCLUSION</h2></div>
+ <div class="col">
+  <p>Émile Durkheim’s definition of religion, (a collective system of beliefs and practices that relate to objects deemed as sacred, which unite people into a moral community, or Church,) provides the framework for which the following question is analyzed:</p>
+  <mark class="q"><mark class="hl">Can Burning Man function as a form of religion without identifying itself as one?</mark></mark>
+  <p>Burning Man creates the conditions that are akin to conventional practices experienced through traditional religious affiliation. Traditions such as the burning of the Man and Temple illustrate Durkheim’s ideas of the sacred and of collective effervescence, while the communal social landscape of the Playa reinforces shared values and interconnectedness. These traditions suggest that sacredness and belonging, typical facets of conventional religious membership, can emerge through collective participation. Though Burning Man may exhibit some of the benefits that are shared with membership to a religious institution, Burning Man is best understood as a form of secular spirituality and collective religious experience.</p>
+ </div>
+</section>
+
+<section id="sources" data-nav>
+ <div class="sec-head"><h2>Works Cited</h2></div>
+ <ol class="mla">
+  <li>“2025 Black Rock City Census Report.” <em>Black Rock City Census</em>, 2025, <a href="https://blackrockcitycensus.org/" target="_blank" rel="noopener">https://blackrockcitycensus.org/</a>.</li>
+  <li>“Burning Man Arrests Increase Sixfold.” <em>Reno Gazette Journal</em>, 11 Sept. 2015, <a href="https://www.rgj.com/story/life/arts/burning-man/2015/09/11/burning-man-arrests-increase-sixfold/72103862/" target="_blank" rel="noopener">https://www.rgj.com/story/life/arts/burning-man/2015/09/11/burning-man-arrests-increase-sixfold/72103862/</a>.</li>
+  <li>Burning Man Project. “The 10 Principles of Burning Man.” <em>Burning Man</em>, <a href="https://burningman.org/about-us/10-principles/" target="_blank" rel="noopener">https://burningman.org/about-us/10-principles/</a>.</li>
+  <li>Carlton-Ford, Steven L. “Charisma, Ritual, Collective Effervescence, and Self-Esteem,” <em>Sociological Quarterly</em> 33, no. 3 (1992): 365. <a href="https://libproxy.washu.edu/login?url=https://www.proquest.com/scholarly-journals/charisma-ritual-collective-effervescence-self/docview/1308396224/se-2" target="_blank" rel="noopener">https://libproxy.washu.edu/login?url=https://www.proquest.com/scholarly-journals/charisma-ritual-collective-effervescence-self/docview/1308396224/se-2</a>.</li>
+  <li>Durkheim, Émile. <em>The Elementary Forms of Religious Life</em>. Translated by Karen E. Fields, Free Press, 1995.</li>
+  <li>Edgell, Penny, et al. “Atheists and Other Cultural Outsiders: Moral Boundaries and the Non-Religious in the United States.” <em>Social Forces</em>, vol. 95, no. 2, 2016, pp. 607–38.</li>
+  <li>Forstmann, Matthias, Daniel A. Yudkin, Annayah M. B. Prosser, S. Megan Heller, and Molly J. Crockett. “Transformative Experience and Social Connectedness Mediate the Mood-Enhancing Effects of Psychedelic Use in Naturalistic Settings.” <em>Proceedings of the National Academy of Sciences</em> 117, no. 5 (2020): 2338–2346. <a href="https://doi.org/10.1073/pnas.1918477117" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.1918477117</a>.</li>
+  <li>Gilmore, Lee. “‘Spiritual, but Not Religious’?” In <em>Theater in a crowded fire: ritual and spirituality at Burning Man</em>. University of California Press, 2010. <a href="https://research-ebsco-com.libproxy.washu.edu/c/b3n6sa/search/details/2ct3ucbkt5?request-context=plink&amp;db=e000xna" target="_blank" rel="noopener">https://research-ebsco-com.libproxy.washu.edu/c/b3n6sa/search/details/2ct3ucbkt5?request-context=plink&amp;db=e000xna</a>.</li>
+  <li>Sherry Jr., John F, and Robert V. Kozinets. “Comedy of the Commons: Nomadic Spirituality and the Burning Man Festival,” <em>Research in Consumer Behavior</em>, vol. 11 (2007), pp. 119-147. <a href="https://www.researchgate.net/publication/235275497_Comedy_of_the_Commons_Nomadic_Spirituality_and_the_Burning_Man_Festival/link/5c57583e299bf12be3fa8576/download_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJwdWJsaWNhdGlvbiIsInByZXZpb3VzUGFnZSI6bnVsbH19" target="_blank" rel="noopener">https://www.researchgate.net/publication/235275497_Comedy_of_the_Commons_Nomadic_Spirituality_and_the_Burning_Man_Festival/link/5c57583e299bf12be3fa8576/download_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJwdWJsaWNhdGlvbiIsInByZXZpb3VzUGFnZSI6bnVsbH19</a></li>
+  <li>Taussig, Michael. “Transgression,” In <em>Walter Benjamin’s Grave</em>. University of Chicago Press, 2019, pp. 158-172. <a href="https://www-degruyterbrill-com.libproxy.washu.edu/document/doi/10.7208/9780226790008-007/html" target="_blank" rel="noopener">https://www-degruyterbrill-com.libproxy.washu.edu/document/doi/10.7208/9780226790008-007/html</a></li>
+  <li>Weber, Max. “Religious Rejections of the World and Their Directions.” <em>From Max Weber: Essays in Sociology</em>, translated and edited by H. H. Gerth and C. Wright Mills, Oxford UP, 1946, pp. 323–59.</li>
+  <li>Wilde, Melissa J. “Complex Religion: Interrogating Assumptions of Independence in the Study of Religion.” <em>Sociology of Religion</em>, vol. 79, no. 3, 2018.</li>
+  <li>Yudkin, Daniel A., Annayah M. B. Prosser, S. Megan Heller, Kateri McRae, Aleksandr Chakroff, and M. J. Crockett. “Prosocial Correlates of Transformative Experiences at Secular Multi-Day Mass Gatherings.” <em>Nature Communications</em> 13 (2022): 2600. <a href="https://doi.org/10.1038/s41467-022-29600-5" target="_blank" rel="noopener">https://doi.org/10.1038/s41467-022-29600-5</a></li>
+ </ol>
+</section>
+
+<footer>FAITH IN THE FLAME: THE CHURCH OF BURNING MAN<br>Naomi Turk | SOC3290 FL26</footer>
+</main>
+
+<script>
+(function () {
+  // flip cards
+  document.querySelectorAll('.pcard').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  // slideshow
+  var tr = document.getElementById('track'), n = tr.children.length, cnt = document.getElementById('count'); cnt.textContent = '1 / ' + n;
+  function idx() { return Math.round(tr.scrollLeft / (tr.clientWidth + 16)); }
+  function go(i) { i = (i + n) % n; tr.children[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); }
+  document.getElementById('prev').onclick = function () { go(idx() - 1); };
+  document.getElementById('next').onclick = function () { go(idx() + 1); };
+  tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+  tr.addEventListener('scroll', function () { cnt.textContent = (idx() + 1) + ' / ' + n; }, { passive: true });
+
+  // interactive fire
+  (function () {
+    var bleed = document.getElementById('heroBleed'), cv = document.getElementById('embers');
+    if (!bleed || !cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var svg = bleed.querySelector('svg'), glow = bleed.querySelector('.glow'), ctx = cv.getContext('2d');
+    var W = 0, H = 0, dpr = 1, ps = [], mx = -1, my = -1, lx = -1, ly = -1, over = false, visible = true, t = 0;
+    function size() { var r = bleed.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); window.addEventListener('resize', size);
+    function spawn(x, y, vx, vy, big) {
+      if (ps.length > 450) return;
+      ps.push({ x: x + (Math.random() - .5) * 10, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .9 + vx, vy: -(.7 + Math.random() * 1.7) + vy,
+        life: 0, max: 45 + Math.random() * 55, r: (big ? 3 : 1.6) + Math.random() * (big ? 5 : 3), h: 12 + Math.random() * 28 });
+    }
+    function move(e) {
+      var r = bleed.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; over = true;
+      if (lx >= 0) { var dx = mx - lx, dy = my - ly, d = Math.sqrt(dx * dx + dy * dy), n = Math.min(6, 1 + Math.floor(d / 8));
+        for (var i = 0; i < n; i++) spawn(lx + dx * i / n, ly + dy * i / n, dx * .04, dy * .04, true); }
+      lx = mx; ly = my;
+      var sr = svg.getBoundingClientRect(), k = 220 / sr.width, ux = (e.clientX - sr.left) * k, uy = (e.clientY - sr.top) * k;
+      var gx = Math.max(-40, Math.min(40, (ux - 110) * .22)), gy = Math.max(-30, Math.min(30, (uy - 120) * .15));
+      var dist = Math.sqrt((ux - 110) * (ux - 110) + (uy - 120) * (uy - 120));
+      glow.style.setProperty('--gx', gx + 'px'); glow.style.setProperty('--gy', gy + 'px');
+      glow.style.setProperty('--gs', (1 + Math.max(0, 1 - dist / 260) * .22).toFixed(3));
+    }
+    function leave() { over = false; lx = ly = -1; glow.style.setProperty('--gx', '0px'); glow.style.setProperty('--gy', '0px'); glow.style.setProperty('--gs', '1'); }
+    bleed.addEventListener('pointermove', move); bleed.addEventListener('pointerdown', function (e) { move(e); for (var i = 0; i < 28; i++) spawn(mx, my, 0, 0, true); });
+    bleed.addEventListener('pointerleave', leave); bleed.addEventListener('pointercancel', leave);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) frame(); }).observe(bleed);
+    var dark = function () { return window.matchMedia('(prefers-color-scheme: dark)').matches || document.documentElement.getAttribute('data-theme') === 'dark'; };
+    function frame() {
+      if (!visible) return;
+      t++;
+      var sr = svg.getBoundingClientRect(), br = bleed.getBoundingClientRect();
+      if (t % 3 === 0) spawn(sr.left - br.left + sr.width * .5, sr.top - br.top + sr.height * .2, 0, 0, false);
+      if (over && t % 2 === 0) spawn(mx, my, 0, 0, true);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = dark() ? 'lighter' : 'source-over';
+      for (var i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i]; p.life++; if (p.life > p.max) { ps.splice(i, 1); continue; }
+        p.x += p.vx + Math.sin((p.life + i) * .15) * .25; p.y += p.vy; p.vy *= .992;
+        var a = 1 - p.life / p.max, r = p.r * (.4 + a * .8);
+        ctx.fillStyle = 'hsla(' + (p.h + (1 - a) * -6) + ',100%,' + (dark() ? 50 + a * 15 : 45) + '%,' + (a * (dark() ? .7 : .85)).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+  // scrollspy
+  var links = [].slice.call(document.querySelectorAll('.nav a')), secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140, cur = 0;
+    secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur && window.scrollY > 200); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
